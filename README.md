@@ -6,9 +6,9 @@
 
 | 카테고리 | 주제 | 일일 스케줄 (KST) | 발행 스크립트 | Google Drive 아카이빙 경로 |
 |---|---|---|---|---|
-| `Quatsch` | 환상문학 단편 소설 + 펜화 삽화 1장 | 09:00 | `src/publishers/publish_scene.py` | `__generated__/gemini-hobby-fantasy-scene/{yyyy-mm-dd} - {title}/` |
-| `Rezept` | 판타지 코미디 레시피 + 수채화 삽화 4장 | 09:05 | `src/publishers/publish_recipe.py` | `__generated__/gemini-hobby-fantasy-recipe/{yyyy-mm-dd} - {title}/` |
-| `Klartext` | 해외 AI·테크 쉬운 해설 + 한국어 차트/삽화 | 09:10 | `src/publishers/publish_ai_tech.py` | `__generated__/gemini-hobby-ai-tech/{yyyy-mm-dd} - {title}/` |
+| `Quatsch` | 환상문학 단편 소설 + 펜화 삽화 1장 | 09:00 | `src/publishers/publish_scene.py` | `__generated__/gemini-hobby-fantasy-scene/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
+| `Rezept` | 판타지 코미디 레시피 + 수채화 삽화 4장 | 09:05 | `src/publishers/publish_recipe.py` | `__generated__/gemini-hobby-fantasy-recipe/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
+| `Klartext` | 해외 AI·테크 쉬운 해설 + 한국어 차트/삽화 | 09:10 | `src/publishers/publish_ai_tech.py` | `__generated__/gemini-hobby-ai-tech/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
 
 ## 디렉터리 구조
 

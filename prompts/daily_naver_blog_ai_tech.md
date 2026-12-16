@@ -5,6 +5,6 @@
 3. 시각화 자료 재구성(원본 데이터 1:1 충실 재현 · 임의 요약/가공 금지): 원문에 외국어 텍스트가 포함된 차트·도표가 있으면 원문 이미지를 그대로 블로그에 올리지 말고, 먼저 원본 차트 이미지를 임시로 내려받아 `read_file`로 직접 눈으로 확인하세요. 그다음 원본의 차트 유형·축·모든 계열과 수치를 하나도 생략·요약·병합·가공하지 않고 1:1 그대로 유지하되 텍스트(제목·범례·축 라벨)만 한국어로 번역하고 하단 우측 정렬로 `출처: {출처}`만 표기(`Klartext 한국어 재구성` 문구 제거)한 #ece0c6 배경·맑은 고딕 HTML/CSS/SVG를 작성한 뒤, Chrome 실행이 필요하므로 반드시 BypassSandbox: true 옵션으로 아래 명령을 실행해 고해상도 한국어 차트 PNG를 생성하세요.
 {{PYTHON_EXE}} -u src/media/render_chart.py --html "<임시HTML경로>" --output "{{PROJECT_ROOT}}\generated\ai_tech\{yyyy-mm}\{dd}\{dd}-{제목}-1.png"
 수치 데이터가 없는 글에서 시각 자료가 도움이 되면 image-generator 서브에이전트로 텍스트 없는 삽화 1장을 생성해 System.Drawing(Add-Type -AssemblyName System.Drawing)으로 .png 저장하세요. 이미지를 넣는 위치에 [이미지:1] 마커와 데이터 출처 캡션을 배치하세요(불필요 시 0장 허용).
-4. 블로그 발행 및 아카이빙: 네트워크 및 Chrome 실행이 필요하므로 반드시 BypassSandbox: true 옵션으로 아래 명령을 실행해 네이버 블로그(sun_o_glitter, Klartext 카테고리) 즉시 발행, Google Drive(__generated__/gemini-hobby-ai-tech) 아카이빙, 월별 기록(history/ai_tech/{yyyy-mm}.json) 저장을 완료하세요(AI 생성 삽화를 사용한 경우에만 --normalize-bg 추가).
+4. 블로그 발행 및 아카이빙: 네트워크 및 Chrome 실행이 필요하므로 반드시 BypassSandbox: true 옵션으로 아래 명령을 실행해 네이버 블로그(sun_o_glitter, Klartext 카테고리) 즉시 발행, Google Drive(__generated__/gemini-hobby-ai-tech/{yyyy-mm}/{yyyy-mm-dd} - {제목}/) 아카이빙, 월별 기록(history/ai_tech/{yyyy-mm}.json) 저장을 완료하세요(AI 생성 삽화를 사용한 경우에만 --normalize-bg 추가).
 {{PYTHON_EXE}} -u src/publishers/publish_ai_tech.py --post "{{PROJECT_ROOT}}\generated\ai_tech\{yyyy-mm}\{dd}\{dd}-{제목}.md" --headless
 5. 발행 결과(제목, 주제 영역, 원문 발행일 및 URL, 시각화 자료 유형, 태그, 저장 경로, 네이버 블로그 발행 및 Google Drive 아카이빙 성공 여부)를 간결하게 요약 보고하세요.

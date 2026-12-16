@@ -122,7 +122,7 @@ def _perform_single_archive(
     if local_path and os.path.exists(local_path):
         target_dir = Path(local_path).joinpath(*[p for p in resolved_folder_path.replace("\\", "/").split("/") if p])
         if subfolder_per_post:
-            target_dir = target_dir / f"{today} - {title}"
+            target_dir = target_dir / today[:7] / f"{today} - {title}"
         target_dir.mkdir(parents=True, exist_ok=True)
         doc_file = target_dir / f"{today} - {title}.txt"
         with open(doc_file, "w", encoding="utf-8") as f:
@@ -153,10 +153,11 @@ def _perform_single_archive(
     # 드라이브 v3 클라이언트 빌드
     service = build('drive', 'v3', credentials=creds)
 
-    # 1. 중첩 폴더 계층 구조 확보 (예: __generated__ -> gemini-hobby-fantasy-recipe)
+    # 1. 중첩 폴더 계층 구조 확보 (예: __generated__ -> gemini-hobby-fantasy-recipe -> yyyy-mm -> yyyy-mm-dd - title)
     target_folder_id = _get_or_create_nested_folder(service, resolved_folder_path)
     if subfolder_per_post:
-        target_folder_id = get_or_create_folder(service, f"{today} - {title}", parent_id=target_folder_id)
+        month_folder_id = get_or_create_folder(service, today[:7], parent_id=target_folder_id)
+        target_folder_id = get_or_create_folder(service, f"{today} - {title}", parent_id=month_folder_id)
 
     # 2. 본문 업로드 (Google Docs 형식으로 자동 변환)
     doc_title = f"{today} - {title}"

@@ -102,7 +102,7 @@
   - 원고: `{dd}-{title}.md`
   - 삽화: `{dd}-{title}-1.png`, `{dd}-{title}-2.png`, `{dd}-{title}-3.png`, `{dd}-{title}-4.png`
 - **네이버 블로그 발행 카테고리**: `Rezept` (`python src/publishers/publish_recipe.py --recipe <경로>`)
-- **Google Drive 아카이빙 경로**: `__generated__/gemini-hobby-fantasy-recipe/{yyyy-mm-dd} - {title}/`
+- **Google Drive 아카이빙 경로**: `__generated__/gemini-hobby-fantasy-recipe/{yyyy-mm}/{yyyy-mm-dd} - {title}/`
 - **히스토리 저장소**: `history/fantasy_recipe/{yyyy-mm}.json`
 
 ---

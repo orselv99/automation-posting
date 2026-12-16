@@ -66,7 +66,7 @@
   - 원고: `{dd}-{제목}.md`
   - 시각화 이미지(선택): `{dd}-{제목}-1.png` (필요 시 `-2.png` 등)
 - **네이버 블로그 발행 카테고리**: `Klartext` (`python src/publishers/publish_ai_tech.py --post <경로>`)
-- **Google Drive 아카이빙 경로**: `__generated__/gemini-hobby-ai-tech/{yyyy-mm-dd} - {title}/`
+- **Google Drive 아카이빙 경로**: `__generated__/gemini-hobby-ai-tech/{yyyy-mm}/{yyyy-mm-dd} - {title}/`
 - **월별 히스토리 저장소**: `history/ai_tech/{yyyy-mm}.json` (중복 방지 및 이전 포스팅 맥락 참조용 — `title`, `topic_area`, `source_date`, `source_url`, `summary`, `tags` 저장)
 
 ---

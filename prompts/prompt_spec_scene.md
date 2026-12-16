@@ -160,7 +160,7 @@
   - 원고: `{dd}-{title}.md`
   - 삽화: `{dd}-{title}.png`
 - **네이버 블로그 발행 카테고리**: `Quatsch` (`python src/publishers/publish_scene.py --story <경로> --image <경로>`)
-- **Google Drive 아카이빙 경로**: `__generated__/gemini-hobby-fantasy-scene/{yyyy-mm-dd} - {title}/`
+- **Google Drive 아카이빙 경로**: `__generated__/gemini-hobby-fantasy-scene/{yyyy-mm}/{yyyy-mm-dd} - {title}/`
 - **히스토리 저장소**: `history/fantasy_scene/{yyyy-mm}.json`
 
 ---
