@@ -205,7 +205,7 @@ def archive_to_google_drive(
     folder_path: str = None,
     image_paths: list[str] = None,
     subfolder_per_post: bool = False,
-    schedule_title: str = "Google Drive Archiving - Daily Fantasy Novel"
+    schedule_title: str = "Google Drive Archiving - Daily Naver Blog"
 ) -> dict:
     """
     콘텐츠와 삽화(단일/다중)를 Google Drive에 아카이빙합니다.

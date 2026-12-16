@@ -25,6 +25,7 @@ _ROOT = str(Path(__file__).resolve().parents[2])
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
+from src.core.email_notifier import send_failure_email
 from src.publishers.common import (
     SECTION_HEADING_STYLE,
     SUBHEADING_STYLE,

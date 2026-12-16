@@ -32,16 +32,13 @@ except ImportError:
 
 # 환경변수나 .env 파일에 값이 지정되지 않았을 때 적용할 안전 기본값(Fallback) 테이블입니다.
 DEFAULT_ENV = {
-    "BLOG_ID": "sun_o_glitter",
-    "CATEGORY_NAME": "Quatsch",
-    "EMAIL_RECIPIENT": "orselv99@gmail.com",
-    "EMAIL_SENDER": "orselv99@gmail.com",
+    "BLOG_ID": "",
+    "EMAIL_RECIPIENT": "",
+    "EMAIL_SENDER": "",
     "GMAIL_APP_PASSWORD": "",
     "CHROME_PROFILE_DIR": "./chrome_profile",
     "HISTORY_DIR": "./history",
-    "HISTORY_FILE": "./history.json",
     "OUTPUT_DIR": "./generated",
-    "GOOGLE_DRIVE_FOLDER": "__generated__/gemini-hobby-fantasy-scene",
     "GOOGLE_DRIVE_LOCAL_PATH": "",
     "POST_FONT_FAMILY": "기본서체",
     "POST_FONT_SIZE": "15",
@@ -124,9 +121,6 @@ def load_config(config_path: str | Path = None) -> dict:
 
     # 필수 기본 설정 보충 (누락 방지)
     config.setdefault("blog_id", os.environ.get("BLOG_ID", DEFAULT_ENV["BLOG_ID"]))
-    config.setdefault("category_name", os.environ.get("CATEGORY_NAME", DEFAULT_ENV["CATEGORY_NAME"]))
-    config.setdefault("publish_mode", "immediate")
-    config.setdefault("story_length_chars", 2000)
 
     # 주요 작업 디렉터리 경로를 절대 경로로 정규화
     chrome_profile_raw = config.get("chrome_profile_dir") or os.environ.get("CHROME_PROFILE_DIR", "./chrome_profile")
@@ -134,9 +128,6 @@ def load_config(config_path: str | Path = None) -> dict:
 
     history_dir_raw = config.get("history_dir") or os.environ.get("HISTORY_DIR", "./history")
     config["history_dir"] = str(resolve_path(history_dir_raw))
-
-    history_file_raw = config.get("history_file") or os.environ.get("HISTORY_FILE", "./history.json")
-    config["history_file"] = str(resolve_path(history_file_raw))
 
     output_dir_raw = config.get("output_dir") or os.environ.get("OUTPUT_DIR", "./generated")
     config["output_dir"] = str(resolve_path(output_dir_raw))
@@ -161,15 +152,11 @@ def load_config(config_path: str | Path = None) -> dict:
     email_cfg.setdefault("sender_email", os.environ.get("EMAIL_SENDER", DEFAULT_ENV["EMAIL_SENDER"]))
     email_cfg.setdefault("smtp_server", "smtp.gmail.com")
     email_cfg.setdefault("smtp_port", 587)
-    email_cfg.setdefault("schedule_title", "Daily Naver Blog Fantasy Novel")
     email_cfg.setdefault("app_password", os.environ.get("GMAIL_APP_PASSWORD", ""))
 
     # Google Drive 아카이빙 설정
     gdrive_cfg = config.setdefault("google_drive", {})
-    gdrive_cfg.setdefault("enabled", True)
-    gdrive_cfg.setdefault("folder_path", os.environ.get("GOOGLE_DRIVE_FOLDER", DEFAULT_ENV["GOOGLE_DRIVE_FOLDER"]))
     gdrive_cfg.setdefault("local_mount_path", os.environ.get("GOOGLE_DRIVE_LOCAL_PATH", ""))
-    gdrive_cfg.setdefault("convert_to_google_doc", True)
 
     return config
 

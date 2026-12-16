@@ -172,20 +172,6 @@ def load_recent_posts(limit: int = 15, subdir: str = "fantasy_scene") -> list[di
         except Exception:
             continue
 
-    # 만약 history/fantasy_scene/ 디렉터리에 아무 파일도 없다면 구버전 루트 history.json을 fallback으로 참조 (기본 소설 전용)
-    if not collected_posts and subdir in (None, "fantasy_scene"):
-        root_hist = PROJECT_ROOT / "history.json"
-        if root_hist.exists():
-            try:
-                with open(root_hist, "r", encoding="utf-8") as f:
-                    rdata = json.load(f)
-                    for p in reversed(rdata.get("posts", [])):
-                        collected_posts.append(p)
-                        if len(collected_posts) >= limit:
-                            break
-            except Exception:
-                pass
-
     return collected_posts
 
 def get_all_migrated_log_nos(subdir: str = "fantasy_scene") -> set[str]:
@@ -209,38 +195,4 @@ def get_all_migrated_log_nos(subdir: str = "fantasy_scene") -> set[str]:
         except Exception:
             continue
 
-    # 루트 history.json도 함께 검사하여 누락 방지
-    root_hist = PROJECT_ROOT / "history.json"
-    if root_hist.exists():
-        try:
-            with open(root_hist, "r", encoding="utf-8") as f:
-                rdata = json.load(f)
-                for p in rdata.get("posts", []):
-                    lno = p.get("logNo")
-                    if lno:
-                        seen.add(str(lno))
-        except Exception:
-            pass
-
     return seen
-
-def migrate_root_history_to_monthly():
-    """
-    기존 루트 디렉터리에 단일 파일로 존재하던 구버전 history.json 파일의 항목들을
-    월별 분할 구조(history/{yyyy-mm}.json)로 자동 변환해 주는 1회성 마이그레이션 유틸리티입니다.
-    """
-    root_hist = PROJECT_ROOT / "history.json"
-    if not root_hist.exists():
-        return
-
-    try:
-        with open(root_hist, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        posts = data.get("posts", [])
-        migrated_count = 0
-        for p in posts:
-            save_post_to_monthly_history(p)
-            migrated_count += 1
-        print(f"[+] 기존 history.json의 {migrated_count}편 포스팅을 history/{{yyyy-mm}}.json으로 분할 저장했습니다.")
-    except Exception as e:
-        print(f"[!] 기존 history.json 마이그레이션 오류: {e}")

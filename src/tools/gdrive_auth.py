@@ -55,7 +55,7 @@ def find_credentials_file() -> Path:
 def main():
     print("=" * 70, flush=True)
     print("Google Drive 아카이빙 1회 연동 설정 도구", flush=True)
-    print("대상 폴더: __generated__/gemini-hobby-fantasy-scene", flush=True)
+    print("대상 루트 폴더: __generated__/", flush=True)
     print("=" * 70, flush=True)
 
     credentials_file = find_credentials_file()

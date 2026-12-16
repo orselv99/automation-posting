@@ -29,6 +29,7 @@ _ROOT = str(Path(__file__).resolve().parents[2])
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
+from src.core.email_notifier import send_failure_email
 from src.publishers.common import (
     configure_utf8_stdout,
     extract_quote_block,
@@ -38,6 +39,9 @@ from src.publishers.common import (
 from src.publishers.tag_utils import BASE_TAGS, generate_specific_tags
 
 configure_utf8_stdout()
+
+DEFAULT_SCENE_CATEGORY = "Quatsch"
+DEFAULT_SCENE_GDRIVE_FOLDER = "__generated__/gemini-hobby-fantasy-scene"
 
 def apply_indent_to_narrative(text: str) -> str:
     """
@@ -163,6 +167,8 @@ def main():
     parser = argparse.ArgumentParser(description="생성된 소설 마크다운과 삽화를 네이버 블로그에 3회 재시도 발행합니다.")
     parser.add_argument("--story", required=True, help="소설 마크다운(.md) 파일 경로")
     parser.add_argument("--image", required=True, help="삽화 이미지(.png) 파일 경로")
+    parser.add_argument("--category", default=DEFAULT_SCENE_CATEGORY, help=f"네이버 블로그 카테고리명 (기본: {DEFAULT_SCENE_CATEGORY})")
+    parser.add_argument("--gdrive-folder", default=DEFAULT_SCENE_GDRIVE_FOLDER, help=f"Google Drive 아카이빙 폴더 경로 (기본: {DEFAULT_SCENE_GDRIVE_FOLDER})")
     parser.add_argument("--headless", action="store_true", help="브라우저 창을 띄우지 않고 백그라운드에서 실행")
     args = parser.parse_args()
 
@@ -174,7 +180,7 @@ def main():
         err_msg = f"소설 원고 파일을 찾을 수 없습니다: {story_path}"
         print(f"Error: {err_msg}")
         send_failure_email(
-            schedule_title="Daily Naver Blog Fantasy Novel",
+            schedule_title="Daily Naver Blog Fantasy Scene",
             error_message=err_msg
         )
         sys.exit(1)
@@ -209,13 +215,16 @@ def main():
             "body_part2": part2,
             "tags": tags,
             "quote": quote,
+            "category_name": args.category,
             "headless": args.headless,
         },
         archive_kwargs={
             "title": title,
             "story_content": full_content,
             "image_path": str(image_path),
+            "folder_path": args.gdrive_folder,
             "subfolder_per_post": True,
+            "schedule_title": "Google Drive Archiving - Daily Fantasy Scene",
         },
         history_record={
             "date": time.strftime("%Y-%m-%d"),
@@ -226,7 +235,7 @@ def main():
             "published_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         },
         history_subdir="fantasy_scene",
-        failure_schedule_title="Daily Naver Blog Fantasy Novel",
+        failure_schedule_title="Daily Naver Blog Fantasy Scene",
     )
 
 if __name__ == "__main__":

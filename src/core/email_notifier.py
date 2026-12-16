@@ -135,7 +135,7 @@ Antigravity 자동화 시스템에서 알림을 전송합니다.
 
 if __name__ == "__main__":
     send_failure_email(
-        schedule_title="Daily Naver Blog Fantasy Novel",
+        schedule_title="Daily Naver Blog",
         error_message="테스트 오류: 3회 재시도 실패 시뮬레이션",
         error_traceback="Traceback test..."
     )

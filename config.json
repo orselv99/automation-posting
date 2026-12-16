@@ -1,11 +1,7 @@
 {
   "blog_id": "${BLOG_ID}",
-  "category_name": "${CATEGORY_NAME}",
-  "publish_mode": "immediate",
-  "story_length_chars": 2000,
   "chrome_profile_dir": "${CHROME_PROFILE_DIR}",
   "history_dir": "${HISTORY_DIR}",
-  "history_file": "${HISTORY_FILE}",
   "output_dir": "${OUTPUT_DIR}",
   "post_style": {
     "font_family": "${POST_FONT_FAMILY}",
@@ -16,16 +12,12 @@
   },
   "email_alert": {
     "recipient": "${EMAIL_RECIPIENT}",
-    "schedule_title": "Daily Naver Blog Fantasy Novel",
     "smtp_server": "smtp.gmail.com",
     "smtp_port": 587,
     "sender_email": "${EMAIL_SENDER}",
     "app_password": "${GMAIL_APP_PASSWORD}"
   },
   "google_drive": {
-    "enabled": true,
-    "folder_path": "${GOOGLE_DRIVE_FOLDER}",
-    "local_mount_path": "${GOOGLE_DRIVE_LOCAL_PATH}",
-    "convert_to_google_doc": true
+    "local_mount_path": "${GOOGLE_DRIVE_LOCAL_PATH}"
   }
 }
