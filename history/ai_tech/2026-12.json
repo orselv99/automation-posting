@@ -1,0 +1,62 @@
+{
+  "year_month": "2026-12",
+  "posts": [
+    {
+      "date": "2026-12-16",
+      "title": "\"AI가 너무 빠르다\": 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유",
+      "topic_area": "생활 밀접 AI·테크",
+      "source_date": "2026-12-09",
+      "source_url": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
+      "summary": "미국 여론조사기관 퓨 리서치 센터(Pew Research Center)가 2026년 12월 9일 공개한 대규모 설문조사(미국 성인 5,273명 대상, 2026년 10월 실시)에 따르면, 2026년 들어 일반 대중의 AI에 대한 인식이 뚜렷하게 부정적으로 돌아섰습니다. 미국 성인의 72%는 \"AI 발전 속도가 너무 빠르다\"고 답했고, 10명 중 6명(60%)은 자기 삶에서 AI가 쓰이는 방식을 더 직접 통제하고 싶다고 밝혔습니다",
+      "category": "Klartext",
+      "tags": [
+        "#AI인식조사",
+        "#퓨리서치",
+        "#AI환경영향",
+        "#AI교육우려",
+        "#AI규제",
+        "#AI통제권",
+        "#2026AI트렌드",
+        "#인공지능부작용",
+        "#일상AI"
+      ],
+      "post_file": "c:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유.md",
+      "image_files": [
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유-1.png",
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유-2.png",
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유-3.png",
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유-4.png",
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유-5.png",
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유-6.png",
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유-7.png",
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\15\\15-AI가 너무 빠르다 2026년 사람들이 일상 속 AI를 걱정하는 진짜 이유-8.png"
+      ],
+      "published_at": "2026-12-16 09:47:10"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "스팀 신작 83%의 비극, AI 슬롭 게임 홍수가 인디 생태계를 흔드는 이유",
+      "topic_area": "AI × 게임·콘텐츠·취미",
+      "source_date": "2026-12-02",
+      "source_url": "https://fortune.com/2026/12/02/steam-ai-slop-video-games-independent-developers/",
+      "summary": "세계 최대 PC 게임 플랫폼 스팀(Steam)이 생성형 AI로 며칠 만에 찍어낸 저품질 게임, 이른바 'AI 슬롭(AI Slop)'의 홍수로 몸살을 앓고 있습니다. 포춘(Fortune)이 2026년 12월 2일 보도한 시장조사에 따르면, 지난 11월 스팀 신작 11,127개 가운데 83%가 동시 접속자 10명도 넘기지 못한 채 묻혔습니다. 제출작 폭증으로 심사 대기열까지 마비되자, 밸브(Valve)는 결국 인디 개발자들의 등용",
+      "category": "Klartext",
+      "tags": [
+        "#AI슬롭",
+        "#스팀신작",
+        "#인디게임",
+        "#스팀넥스트페스트",
+        "#밸브",
+        "#생성형AI게임",
+        "#AI게임논란",
+        "#PC게임트렌드",
+        "#스팀AI"
+      ],
+      "post_file": "c:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\16\\16-스팀 신작 83%의 비극, AI 슬롭 게임 홍수가 인디 생태계를 흔드는 이유.md",
+      "image_files": [
+        "C:\\Users\\user.a\\.repo\\.private\\artifact_1\\generated\\ai_tech\\2026-12\\16\\16-스팀 신작 83%의 비극, AI 슬롭 게임 홍수가 인디 생태계를 흔드는 이유-1.png"
+      ],
+      "published_at": "2026-12-16 10:05:14"
+    }
+  ]
+}
