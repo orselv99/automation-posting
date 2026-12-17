@@ -19,6 +19,7 @@
    - 이 경우 자동으로 '취소' 버튼을 클릭하여 새 글 작성 상태로 초기화합니다.
 """
 import os
+import re
 import sys
 import json
 import time
@@ -132,7 +133,8 @@ def publish_to_naver_blog(
     keep_screenshot: bool = False,
     headings: list[str] = None,
     heading_style: dict = None,
-    heading_groups: list[tuple[list[str], dict]] = None
+    heading_groups: list[tuple[list[str], dict]] = None,
+    update_log_no: str = None
 ) -> dict:
     """
     Playwright를 사용하여 네이버 블로그 스마트에디터 ONE에 콘텐츠와 삽화(단일/다중)를 입력하고 즉시 발행합니다.
@@ -180,9 +182,13 @@ def publish_to_naver_blog(
         )
 
         page = context.new_page()
-        # 네이버 블로그 스마트에디터 글쓰기 URL 진입
-        write_url = f"https://blog.naver.com/{blog_id}?Redirect=Write&"
-        print(f"[*] 글쓰기 페이지 이동: {write_url}")
+        # 네이버 블로그 스마트에디터 신규 작성 또는 기존 글 수정(Redirect=Update) URL 진입
+        if update_log_no:
+            write_url = f"https://blog.naver.com/{blog_id}?Redirect=Update&logNo={update_log_no}"
+            print(f"[*] 기존 글 수정 페이지 이동 (logNo={update_log_no}): {write_url}")
+        else:
+            write_url = f"https://blog.naver.com/{blog_id}?Redirect=Write&"
+            print(f"[*] 글쓰기 페이지 이동: {write_url}")
         page.goto(write_url, wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(4000)
 
@@ -229,7 +235,7 @@ def publish_to_naver_blog(
         except Exception:
             pass
 
-        # [단계 1: 제목 입력]
+        # [단계 1: 제목 입력 (수정 모드일 경우 기존 제목·본문 전체 초기화 후 재입력)]
         print("[*] 제목 입력 시도 중...")
         title_locator = editor_frame.locator(".se-documentTitle, .se-title-text, .se-ff-nanumgothic.se-fs32").first
         if not title_locator.is_visible(timeout=5000):
@@ -237,11 +243,35 @@ def publish_to_naver_blog(
 
         title_locator.click()
         page.wait_for_timeout(500)
+        if update_log_no:
+            page.keyboard.press("Control+A")
+            page.keyboard.press("Backspace")
+            page.wait_for_timeout(300)
         # insert_text를 사용하여 가상 DOM 이벤트 트리거
         page.keyboard.insert_text(title)
         page.keyboard.press("Enter")
         page.wait_for_timeout(800)
         print("[+] 제목 입력 완료")
+
+        if update_log_no:
+            print("[*] 수정 모드: 기존 본문 콘텐츠 전체 초기화 중...")
+            try:
+                body_area = editor_frame.locator("div.se-component.se-text p.se-text-paragraph").first
+                if body_area.is_visible(timeout=3000):
+                    body_area.click()
+                    page.wait_for_timeout(300)
+                page.keyboard.press("Control+A")
+                page.wait_for_timeout(300)
+                page.keyboard.press("Backspace")
+                page.wait_for_timeout(500)
+                # 이미지·링크카드 등 잔여 컴포넌트가 있으면 한 번 더 정리
+                page.keyboard.press("Control+A")
+                page.wait_for_timeout(200)
+                page.keyboard.press("Backspace")
+                page.wait_for_timeout(500)
+                print("[+] 기존 본문 초기화 완료")
+            except Exception as ce:
+                print(f"[!] 기존 본문 초기화 중 알림: {ce}")
 
         # [단계 1.5: 선택적 6종 인용구 입력 (지정 또는 6종 전체 랜덤)]
         if quote and quote.get("text"):
@@ -367,6 +397,14 @@ def publish_to_naver_blog(
         # [단계 7: 태그 입력]
         if tags:
             try:
+                if update_log_no:
+                    del_btns = editor_frame.locator('button[class*="tag_delete"], button[class*="btn_delete"]').all()
+                    for d in del_btns:
+                        try:
+                            d.click()
+                            page.wait_for_timeout(100)
+                        except Exception:
+                            pass
                 print(f"[*] 태그 입력 시도: {tags[:5]}...")
                 tag_input = editor_frame.locator("input[class*='tag_input']").first
                 if tag_input.is_visible(timeout=3000):
@@ -391,6 +429,15 @@ def publish_to_naver_blog(
         print("[*] 최종 발행 처리 대기 중 (8초)...")
         page.wait_for_timeout(8000)
 
+        published_log_no = str(update_log_no) if update_log_no else None
+        for u in [page.url] + [f.url for f in page.frames]:
+            m_log = re.search(r"(?:logNo=|/)(\d{10,14})(?:\b|[/?&#]|$)", u)
+            if m_log:
+                published_log_no = m_log.group(1)
+                break
+        if published_log_no:
+            print(f"[+] 발행 글 번호 확인: logNo={published_log_no}")
+
         # 발행 완료 화면 검증용 캡처 (검증 후 기본 자동 삭제)
         page.screenshot(path=str(screenshot_path))
         screenshot_verified = screenshot_path.exists() and screenshot_path.stat().st_size > 0
@@ -409,6 +456,7 @@ def publish_to_naver_blog(
     return {
         "status": "success",
         "title": title,
+        "log_no": published_log_no,
         "screenshot": saved_screenshot
     }
 

@@ -114,12 +114,36 @@ def save_post_to_monthly_history(post_data: dict, year_month: str = None, subdir
 
     hdata = load_monthly_history(year_month, subdir=subdir)
     posts = hdata.setdefault("posts", [])
-    log_no = post_data.get("logNo")
+    log_no = str(post_data.get("logNo") or "").strip()
 
-    # 동일 글(logNo 기준)이 이미 존재하면 수정, 없으면 신규 추가
-    existing = next((p for p in posts if log_no and p.get("logNo") == log_no), None)
-    if existing:
-        existing.update(post_data)
+    def _norm_file(entry: dict) -> str:
+        for key in ("post_file", "recipe_file", "story_file"):
+            val = entry.get(key)
+            if val:
+                return os.path.normcase(os.path.normpath(str(val).strip()))
+        return ""
+
+    new_file = _norm_file(post_data)
+    new_date = str(post_data.get("date") or "").strip()
+    new_title = str(post_data.get("title") or "").strip()
+
+    def _is_same_post(entry: dict) -> bool:
+        entry_log = str(entry.get("logNo") or "").strip()
+        if log_no and entry_log and entry_log == log_no:
+            return True
+        entry_file = _norm_file(entry)
+        if new_file and entry_file and entry_file == new_file:
+            return True
+        if new_date and new_title and entry.get("date") == new_date and entry.get("title") == new_title:
+            return True
+        return False
+
+    # 동일 글(logNo / 원고 파일 경로 / 날짜+제목 기준)이 이미 존재하면 제자리 갱신하고 중복 제거
+    matched_indices = [i for i, p in enumerate(posts) if _is_same_post(p)]
+    if matched_indices:
+        posts[matched_indices[0]].update(post_data)
+        for dup_idx in reversed(matched_indices[1:]):
+            posts.pop(dup_idx)
     else:
         posts.append(post_data)
 
@@ -127,22 +151,21 @@ def save_post_to_monthly_history(post_data: dict, year_month: str = None, subdir
     with open(target_file, "w", encoding="utf-8") as f:
         json.dump(hdata, f, ensure_ascii=False, indent=2)
 
-    # 데이터 정리: 만약 이 글이 이전 잘못된 연월 파일에 등록되어 있었다면 그 파일에서 삭제
-    if log_no:
-        hdir = get_history_dir(subdir=subdir)
-        for other_file in hdir.glob("????-??.json"):
-            if other_file.name != f"{year_month}.json":
-                try:
-                    with open(other_file, "r", encoding="utf-8") as of:
-                        odata = json.load(of)
-                    oposts = odata.get("posts", [])
-                    new_oposts = [p for p in oposts if str(p.get("logNo")) != str(log_no)]
-                    if len(new_oposts) != len(oposts):
-                        odata["posts"] = new_oposts
-                        with open(other_file, "w", encoding="utf-8") as of:
-                            json.dump(odata, of, ensure_ascii=False, indent=2)
-                except Exception:
-                    pass
+    # 데이터 정리: 만약 이 글이 다른 연월 파일에 남아 있었다면 중복 삭제
+    hdir = get_history_dir(subdir=subdir)
+    for other_file in hdir.glob("????-??.json"):
+        if other_file.name != f"{year_month}.json":
+            try:
+                with open(other_file, "r", encoding="utf-8") as of:
+                    odata = json.load(of)
+                oposts = odata.get("posts", [])
+                new_oposts = [p for p in oposts if not _is_same_post(p)]
+                if len(new_oposts) != len(oposts):
+                    odata["posts"] = new_oposts
+                    with open(other_file, "w", encoding="utf-8") as of:
+                        json.dump(odata, of, ensure_ascii=False, indent=2)
+            except Exception:
+                pass
 
     return target_file
 

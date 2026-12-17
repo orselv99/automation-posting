@@ -174,6 +174,9 @@ def run_publish_with_retry(
 
                 try:
                     from src.core.history_manager import save_post_to_monthly_history
+                    log_no = result.get("log_no") or publish_kwargs.get("update_log_no")
+                    if log_no:
+                        history_record["logNo"] = str(log_no)
                     save_post_to_monthly_history(history_record, subdir=history_subdir)
                     print(f"[+] 월별 히스토리(history/{history_subdir}/{{yyyy-mm}}.json)에 기록 완료!")
                 except Exception as herr:

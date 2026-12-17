@@ -116,6 +116,11 @@ python src/publishers/publish_recipe.py --recipe "./generated/fantasy_recipe/202
 # AI 기술 해설 발행 (Klartext, AI 생성 삽화 사용 시에만 --normalize-bg 추가)
 python src/publishers/publish_ai_tech.py --post "./generated/ai_tech/2026-12/16/16-제목.md" --headless
 
+# 이미 발행된 글 첨삭 후 제자리 수정 재발행 (3종 발행기 모두 --update-log-no 지원)
+python src/publishers/publish_ai_tech.py --post "./generated/ai_tech/2026-12/17/17-제목.md" --update-log-no 224519846607 --headless
+python src/publishers/publish_recipe.py --recipe "./generated/fantasy_recipe/2026-12/17/17-제목.md" --update-log-no <글번호> --headless
+python src/publishers/publish_scene.py --story "./generated/fantasy_scene/2026-12/17-제목.md" --image "./generated/fantasy_scene/2026-12/17-제목.png" --update-log-no <글번호> --headless
+
 # HTML/SVG 차트 → PNG 변환
 python src/media/render_chart.py --html "./tmp_chart.html" --output "./generated/ai_tech/2026-12/16/16-제목-1.png"
 

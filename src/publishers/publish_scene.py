@@ -170,6 +170,7 @@ def main():
     parser.add_argument("--category", default=DEFAULT_SCENE_CATEGORY, help=f"네이버 블로그 카테고리명 (기본: {DEFAULT_SCENE_CATEGORY})")
     parser.add_argument("--gdrive-folder", default=DEFAULT_SCENE_GDRIVE_FOLDER, help=f"Google Drive 아카이빙 폴더 경로 (기본: {DEFAULT_SCENE_GDRIVE_FOLDER})")
     parser.add_argument("--headless", action="store_true", help="브라우저 창을 띄우지 않고 백그라운드에서 실행")
+    parser.add_argument("--update-log-no", default=None, help="기존 발행 글 번호(logNo)를 지정하면 새 글 대신 해당 글을 수정 재발행")
     args = parser.parse_args()
 
     story_path = Path(args.story)
@@ -217,6 +218,7 @@ def main():
             "quote": quote,
             "category_name": args.category,
             "headless": args.headless,
+            "update_log_no": args.update_log_no,
         },
         archive_kwargs={
             "title": title,

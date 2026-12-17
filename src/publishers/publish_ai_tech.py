@@ -179,6 +179,7 @@ def main():
     parser.add_argument("--gdrive-folder", default=DEFAULT_AI_TECH_GDRIVE_FOLDER, help=f"Google Drive 아카이빙 폴더 경로 (기본값: {DEFAULT_AI_TECH_GDRIVE_FOLDER})")
     parser.add_argument("--normalize-bg", action="store_true", help="AI 생성 삽화인 경우 #ece0c6 배경색 보정 적용 (원문 사진에는 생략)")
     parser.add_argument("--headless", action="store_true", help="브라우저 창을 띄우지 않고 백그라운드 실행")
+    parser.add_argument("--update-log-no", default=None, help="기존 발행 글 번호(logNo)를 지정하면 새 글 대신 해당 글을 수정 재발행")
     parser.add_argument("--dry-run", action="store_true", help="실제 발행·아카이빙 없이 파싱 결과와 이미지 매핑만 검증")
     args = parser.parse_args()
 
@@ -242,6 +243,7 @@ def main():
             "quote": quote,
             "category_name": args.category,
             "headless": args.headless,
+            "update_log_no": args.update_log_no,
             "heading_groups": [
                 (headings, SECTION_HEADING_STYLE),
                 (point_headings, SUBHEADING_STYLE),
