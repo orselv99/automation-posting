@@ -118,7 +118,7 @@ def parse_ai_tech_markdown(file_path: Path, image_map: dict[int, Path]):
     quote = None
     body_section, detected_headings, detected_points = format_ai_tech_headings(body_section)
 
-    marker_pattern = re.compile(r"\[이미지\s*:\s*(\d+)\]")
+    marker_pattern = re.compile(r"\[이미지\s*:\s*(\d+)(?:\s*[:,\s]\s*(대표|thumbnail))?\]", flags=re.IGNORECASE)
     segments = []
     archive_lines = []
     if quote:
@@ -127,6 +127,7 @@ def parse_ai_tech_markdown(file_path: Path, image_map: dict[int, Path]):
 
     pos = 0
     used_image_paths = []
+    rep_image_pos = None
     for m in marker_pattern.finditer(body_section):
         text_chunk = body_section[pos:m.start()].strip(" \t\r\n")
         if text_chunk:
@@ -136,11 +137,15 @@ def parse_ai_tech_markdown(file_path: Path, image_map: dict[int, Path]):
                 archive_lines.append(cleaned_chunk)
 
         img_idx = int(m.group(1))
+        is_rep = bool(m.group(2))
         img_path = image_map.get(img_idx)
         if img_path and img_path.exists():
-            segments.append({"type": "image", "path": str(img_path), "index": img_idx})
+            segments.append({"type": "image", "path": str(img_path), "index": img_idx, "is_rep": is_rep})
             used_image_paths.append(str(img_path))
-            archive_lines.append(f"[이미지 {img_idx}: {img_path.name}]")
+            if is_rep:
+                rep_image_pos = len(used_image_paths)
+            rep_tag = " [대표]" if is_rep else ""
+            archive_lines.append(f"[이미지 {img_idx}{rep_tag}: {img_path.name}]")
         else:
             print(f"[!] 경고: [이미지:{img_idx}] 마커에 해당하는 이미지 파일을 찾지 못했습니다.")
 
@@ -167,6 +172,7 @@ def parse_ai_tech_markdown(file_path: Path, image_map: dict[int, Path]):
         "source_date": source_date,
         "topic_area": topic_area,
         "summary": summary,
+        "thumbnail_index": rep_image_pos,
     }
     return title, meta, quote, segments, final_tags, used_image_paths, archive_text, detected_headings, detected_points
 
@@ -180,6 +186,7 @@ def main():
     parser.add_argument("--normalize-bg", action="store_true", help="AI 생성 삽화인 경우 #ece0c6 배경색 보정 적용 (원문 사진에는 생략)")
     parser.add_argument("--headless", action="store_true", help="브라우저 창을 띄우지 않고 백그라운드 실행")
     parser.add_argument("--update-log-no", default=None, help="기존 발행 글 번호(logNo)를 지정하면 새 글 대신 해당 글을 수정 재발행")
+    parser.add_argument("--thumbnail-index", type=int, default=None, help="대표(썸네일) 이미지로 지정할 본문 이미지 순번 (1-based, 미지정 시 [이미지:N:대표] 마커 사용)")
     parser.add_argument("--dry-run", action="store_true", help="실제 발행·아카이빙 없이 파싱 결과와 이미지 매핑만 검증")
     args = parser.parse_args()
 
@@ -213,7 +220,8 @@ def main():
         print(f"[*] 인용구 ({quote.get('style') or '랜덤'}): {quote.get('text')} ({quote.get('source')})")
     print(f"[*] 머리글 스타일 대상 ({len(headings)}개): {headings}")
     print(f"[*] POINT 소제목 스타일 대상 ({len(point_headings)}개): {point_headings}")
-    print(f"[*] 감지된 세그먼트 수: {len(segments)}개 (이미지 {len(used_images)}장)")
+    thumbnail_index = args.thumbnail_index or meta.get("thumbnail_index")
+    print(f"[*] 감지된 세그먼트 수: {len(segments)}개 (이미지 {len(used_images)}장, 대표 이미지: {f'#{thumbnail_index}' if thumbnail_index else '기본(첫 번째)'})")
     for i, seg in enumerate(segments, start=1):
         if seg["type"] == "text":
             preview = seg["content"].replace("\n", " ")[:55]
@@ -244,6 +252,7 @@ def main():
             "category_name": args.category,
             "headless": args.headless,
             "update_log_no": args.update_log_no,
+            "thumbnail_index": thumbnail_index,
             "heading_groups": [
                 (headings, SECTION_HEADING_STYLE),
                 (point_headings, SUBHEADING_STYLE),

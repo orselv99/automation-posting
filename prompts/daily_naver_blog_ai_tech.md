@@ -7,7 +7,7 @@
    - (Case B) 원문에 차트 이미지는 없더라도 본문에 핵심 수치·설문 비율·전후 비교·구조/흐름이 있다면 삽화 1장으로 끝내지 말고, 원문에 명시된 정확한 수치·사실만을 사용해 한국어 데이터 차트·비교표·흐름도를 1~2장 적극 제작하세요(원문에 없는 수치 창작 엄금).
    - 모든 HTML/CSS/SVG 차트는 #ece0c6 배경·맑은 고딕으로 작성하고 하단 우측 정렬로 `출처: {출처}`만 표기(`Klartext 한국어 재구성` 문구 제거)한 뒤, Chrome 실행이 필요하므로 반드시 BypassSandbox: true 옵션으로 아래 명령을 실행해 고해상도 PNG를 생성하고 `read_file`로 레이아웃을 검수하세요.
 {{PYTHON_EXE}} -u src/media/render_chart.py --html "<임시HTML경로>" --output "{{PROJECT_ROOT}}\generated\ai_tech\{yyyy-mm}\{dd}\{dd}-{제목}-1.png"
-   - (Case C) 수치·비교 지표가 없는 글이거나 보조 삽화가 필요할 때는 image-generator 서브에이전트로 텍스트 없는 삽화 1장을 생성해 System.Drawing(Add-Type -AssemblyName System.Drawing)으로 .png 저장하세요. 본문 적절한 위치에 [이미지:1], [이미지:2] 마커를 배치하세요.
+   - (썸네일용 대표 삽화 필수) 모든 포스팅에는 블로그 썸네일로 쓰일 텍스트 없는 AI 개념 삽화 1장을 image-generator 서브에이전트로 생성해 System.Drawing(Add-Type -AssemblyName System.Drawing)으로 .png 저장하고, 본문 중 자연스러운 위치(첫 번째일 필요 없음)에 `[이미지:N:대표]` 마커로 배치하세요(네이버 블로그 '대표' 이미지로 자동 지정됩니다). 나머지 데이터 차트들은 `[이미지:M]` 마커로 배치하세요.
 4. 블로그 발행 및 아카이빙: 네트워크 및 Chrome 실행이 필요하므로 반드시 BypassSandbox: true 옵션으로 아래 명령을 실행해 네이버 블로그(sun_o_glitter, Klartext 카테고리) 즉시 발행, Google Drive(__generated__/gemini-hobby-ai-tech/{yyyy-mm}/{yyyy-mm-dd} - {제목}/) 아카이빙, 월별 기록(history/ai_tech/{yyyy-mm}.json) 저장을 완료하세요(AI 생성 삽화를 사용한 경우에만 --normalize-bg 추가).
 {{PYTHON_EXE}} -u src/publishers/publish_ai_tech.py --post "{{PROJECT_ROOT}}\generated\ai_tech\{yyyy-mm}\{dd}\{dd}-{제목}.md" --headless
 5. 발행 결과(제목, 주제 영역, 원문 발행일 및 URL, 시각화 자료 유형, 태그, 저장 경로, 네이버 블로그 발행 및 Google Drive 아카이빙 성공 여부)를 간결하게 요약 보고하세요.

@@ -119,6 +119,50 @@ def _upload_image_in_editor(editor_frame, page, image_path: str, index_label: st
     page.wait_for_timeout(500)
 
 
+def _set_representative_image(editor_frame, page, thumbnail_index: int) -> bool:
+    """업로드된 이미지 중 지정된 순번(1-based)의 이미지를 네이버 블로그 '대표' 썸네일로 지정합니다."""
+    if not thumbnail_index or thumbnail_index < 1:
+        return False
+
+    try:
+        img_comps = editor_frame.locator("div.se-component.se-image").all()
+        total = len(img_comps)
+        if total == 0:
+            print("[!] 대표 이미지 지정 건너뜀: 본문에 업로드된 이미지가 없습니다.")
+            return False
+        if thumbnail_index > total:
+            print(f"[!] 대표 이미지 지정 건너뜀: 요청 순번({thumbnail_index})이 업로드된 이미지 수({total})보다 큽니다.")
+            return False
+
+        target = img_comps[thumbnail_index - 1]
+        target.scroll_into_view_if_needed(timeout=3000)
+        page.wait_for_timeout(300)
+        target.hover()
+        page.wait_for_timeout(400)
+
+        rep_btn = target.locator("button.se-set-rep-image-button").first
+        if not rep_btn.is_visible(timeout=1500):
+            target.click()
+            page.wait_for_timeout(400)
+            rep_btn = target.locator("button.se-set-rep-image-button").first
+
+        if not rep_btn.is_visible(timeout=2000):
+            rep_btn = editor_frame.locator("button.se-set-rep-image-button").nth(thumbnail_index - 1)
+
+        cls = rep_btn.get_attribute("class") or ""
+        if "se-is-selected" in cls:
+            print(f"[+] 이미지 #{thumbnail_index}이(가) 이미 대표 이미지로 지정되어 있습니다.")
+            return True
+
+        rep_btn.click()
+        page.wait_for_timeout(500)
+        print(f"[+] 이미지 #{thumbnail_index}을(를) 대표(썸네일) 이미지로 지정 완료!")
+        return True
+    except Exception as e:
+        print(f"[!] 대표 이미지(#{thumbnail_index}) 지정 중 알림 (기본값 유지): {e}")
+        return False
+
+
 def publish_to_naver_blog(
     title: str,
     body_part1: str = "",
@@ -134,7 +178,8 @@ def publish_to_naver_blog(
     headings: list[str] = None,
     heading_style: dict = None,
     heading_groups: list[tuple[list[str], dict]] = None,
-    update_log_no: str = None
+    update_log_no: str = None,
+    thumbnail_index: int = None
 ) -> dict:
     """
     Playwright를 사용하여 네이버 블로그 스마트에디터 ONE에 콘텐츠와 삽화(단일/다중)를 입력하고 즉시 발행합니다.
@@ -370,6 +415,10 @@ def publish_to_naver_blog(
                         apply_heading_styles(editor_frame, page, grp_headings, grp_style)
         except Exception as se:
             print(f"[-] 서식 스타일 적용 알림 (기본값 유지): {se}")
+
+        # [단계 4.7: 대표(썸네일) 이미지 지정 (1-based 인덱스 지정 시)]
+        if thumbnail_index:
+            _set_representative_image(editor_frame, page, thumbnail_index)
 
         # [단계 5: 우측 상단 '발행' 버튼 클릭하여 설정 레이어 열기]
         print("[*] 상단 '발행' 버튼 클릭하여 발행 레이어 열기...")
