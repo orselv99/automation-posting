@@ -38,7 +38,7 @@ AUTOMATIONS = [
         ),
         "prompt_file": "prompts/daily_naver_blog_fantasy_scene.md",
         "scripts": ["src/publishers/publish_scene.py"],
-        "extra_grants": ["command(Add-Type)"],
+        "extra_grants": ["command(Add-Type)", "unsandboxed(Add-Type)"],
     },
     {
         "id": "daily-naver-blog-recipe",
@@ -51,7 +51,7 @@ AUTOMATIONS = [
         ),
         "prompt_file": "prompts/daily_naver_blog_fantasy_recipe.md",
         "scripts": ["src/publishers/publish_recipe.py"],
-        "extra_grants": ["command(Add-Type)"],
+        "extra_grants": ["command(Add-Type)", "unsandboxed(Add-Type)"],
     },
     {
         "id": "daily-naver-blog-ai-tech",
@@ -68,6 +68,7 @@ AUTOMATIONS = [
         "scripts": ["src/publishers/publish_ai_tech.py", "src/media/render_chart.py"],
         "extra_grants": [
             "command(Add-Type)",
+            "unsandboxed(Add-Type)",
             "command(curl.exe -sI)",
             "unsandboxed(curl.exe -sI)",
             "command(curl.exe -sL)",

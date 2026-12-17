@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | `Quatsch` | 환상문학 단편 소설 + 펜화 삽화 1장 | 09:00 | `src/publishers/publish_scene.py` | `__generated__/gemini-hobby-fantasy-scene/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
 | `Rezept` | 판타지 코미디 레시피 + 수채화 삽화 4장 | 09:05 | `src/publishers/publish_recipe.py` | `__generated__/gemini-hobby-fantasy-recipe/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
-| `Klartext` | 해외 AI·테크 쉬운 해설 + 한국어 차트/삽화 | 09:10 | `src/publishers/publish_ai_tech.py` | `__generated__/gemini-hobby-ai-tech/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
+| `Klartext` | 최근 3개월 AI 연관 이슈·테크·게임/콘텐츠 쉬운 해설 + 원문 시각화 자료 한국어 재구성 · 개념 삽화 | 09:10 | `src/publishers/publish_ai_tech.py` | `__generated__/gemini-hobby-ai-tech/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
 
 ## 디렉터리 구조
 
@@ -93,6 +93,11 @@ python src/tools/setup_automations.py
   - `Daily Naver Blog Fantasy Scene` (매일 09:00 KST)
   - `Daily Naver Blog Fantasy Recipe` (매일 09:05 KST)
   - `Daily Naver Blog AI Tech` (매일 09:10 KST)
+- **샌드박스 우회(`BypassSandbox: true`) 및 권한 설정**:
+  - Windows 샌드박스에서는 Chrome(Playwright) 실행과 외부 네트워크 요청이 차단되므로, `setup_automations.py`가 아래 명령들에 대해 `command(...)`와 `unsandboxed(...)` 권한을 함께 등록하며 프롬프트에서도 `BypassSandbox: true` 실행을 명시합니다.
+    - 공용: `publish_scene.py`, `publish_recipe.py`, `publish_ai_tech.py`, `Add-Type` (이미지 변환)
+    - `Klartext` 전용 추가: `render_chart.py` (로컬 Chrome 차트 PNG 렌더링), `curl.exe -sI` (검색 리다이렉트 URL 검증), `curl.exe -sL` (원본 차트 임시 다운로드)
+  - 자동화 실행 중 명령이 자동 거부(auto-denied)되면 `python src/tools/setup_automations.py`를 다시 실행해 `sidecar.json`의 `unsandboxed(...)` 권한을 최신 상태로 동기화한 뒤, **Automations** 대시보드에서 권한을 확인하세요.
 - 설치 후 Antigravity **Automations** 대시보드에서 3종 자동화가 활성화되어 있는지 확인하세요.
 - **중복 발행 주의**: 두 대의 PC에서 동시에 스케줄을 켜 두면 같은 날 글이 중복 발행됩니다. 이전 완료 후 기존 PC의 자동화는 비활성화하세요.
 - 프롬프트(`prompts/*.md`)가 업데이트되어 `git pull`을 받은 뒤에도 `python src/tools/setup_automations.py`만 다시 실행하면 로컬 자동화가 최신 내용으로 동기화됩니다.
