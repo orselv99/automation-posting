@@ -85,6 +85,26 @@ def load_monthly_history(year_month: str = None, subdir: str = "fantasy_scene") 
         "posts": []
     }
 
+_SINGLE_PATH_KEYS = ("post_file", "recipe_file", "story_file", "image_file")
+
+
+def to_relative_history_path(path_val: str | Path) -> str:
+    """히스토리 경로를 PROJECT_ROOT 기준 POSIX 상대경로(예: generated/...)로 정규화합니다."""
+    raw = str(path_val or "").strip()
+    if not raw:
+        return ""
+    posix_raw = raw.replace("\\", "/")
+    if not posix_raw.startswith("/") and not re.match(r"^[A-Za-z]:/", posix_raw):
+        return re.sub(r"^\./+", "", posix_raw)
+    try:
+        return Path(raw).resolve().relative_to(PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        idx = posix_raw.lower().find("/generated/")
+        if idx != -1:
+            return posix_raw[idx + 1:]
+        return posix_raw
+
+
 def save_post_to_monthly_history(post_data: dict, year_month: str = None, subdir: str = "fantasy_scene") -> Path:
     """
     단일 포스팅 정보(post_data)를 해당되는 연월의 JSON 파일에 안전하게 저장하거나 갱신합니다.
@@ -95,6 +115,13 @@ def save_post_to_monthly_history(post_data: dict, year_month: str = None, subdir
     3. 동일한 logNo(네이버 글 고유번호)가 이미 있다면 내용을 덮어쓰고(Update), 없으면 새로 추가(Append)합니다.
     4. 혹시 이전 잘못된 분류로 인해 다른 달의 파일에 동일한 logNo가 남아있다면 중복을 방지하기 위해 자동 정리합니다.
     """
+    post_data = dict(post_data)
+    for key in _SINGLE_PATH_KEYS:
+        if post_data.get(key):
+            post_data[key] = to_relative_history_path(post_data[key])
+    if isinstance(post_data.get("image_files"), list):
+        post_data["image_files"] = [to_relative_history_path(p) for p in post_data["image_files"] if p]
+
     if not year_month:
         date_val = post_data.get("date") or ""
         m = re.search(r"(\d{4}-\d{2})", str(date_val))
@@ -120,7 +147,7 @@ def save_post_to_monthly_history(post_data: dict, year_month: str = None, subdir
         for key in ("post_file", "recipe_file", "story_file"):
             val = entry.get(key)
             if val:
-                return os.path.normcase(os.path.normpath(str(val).strip()))
+                return to_relative_history_path(val).lower()
         return ""
 
     new_file = _norm_file(post_data)

@@ -16,19 +16,22 @@ import json
 from pathlib import Path
 
 # [중요] 스크립트 실행 위치(os.getcwd())에 의존하지 않고,
-# 현재 config_loader.py(src/core/config_loader.py) 기준으로 프로젝트 루트를 고정합니다.
-# 이렇게 해야 배치 파일이나 작업 스케줄러에서 다른 경로에서 호출해도 항상 올바른 파일을 찾습니다.
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+# 기본 프로젝트 루트를 config_loader.py(src/core/config_loader.py) 기준으로 계산합니다.
+_DEFAULT_PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # python-dotenv 라이브러리가 설치되어 있다면 .env 파일을 로드합니다.
 # override=False로 설정하여 이미 시스템 환경변수로 선언된 값이 있다면 우선권을 줍니다.
 try:
     from dotenv import load_dotenv
-    env_file = PROJECT_ROOT / ".env"
+    env_file = _DEFAULT_PROJECT_ROOT / ".env"
     if env_file.exists():
         load_dotenv(dotenv_path=env_file, override=False)
 except ImportError:
     pass
+
+# .env 또는 시스템 환경변수에 PROJECT_ROOT가 지정되어 있으면 우선 사용하고, 비어 있으면 자동 감지값 사용
+_env_project_root = os.environ.get("PROJECT_ROOT", "").strip()
+PROJECT_ROOT = Path(_env_project_root).expanduser().resolve() if _env_project_root else _DEFAULT_PROJECT_ROOT
 
 # 환경변수나 .env 파일에 값이 지정되지 않았을 때 적용할 안전 기본값(Fallback) 테이블입니다.
 DEFAULT_ENV = {

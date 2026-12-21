@@ -168,7 +168,9 @@ def run_publish_with_retry(
 
                 try:
                     from src.core.gdrive_archiver import archive_to_google_drive
-                    archive_to_google_drive(**archive_kwargs)
+                    archive_res = archive_to_google_drive(**archive_kwargs)
+                    if isinstance(archive_res, dict) and archive_res.get("web_link"):
+                        history_record["gdrive_url"] = archive_res["web_link"]
                 except Exception as gerr:
                     print(f"[-] Google Drive 아카이빙 알림 (발행은 정상 완료됨): {gerr}")
 
