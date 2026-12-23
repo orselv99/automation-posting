@@ -298,6 +298,38 @@
       "image_file": "generated/fantasy_scene/2026-12/21-죽지 않은 자의 넋은 갈 곳이 없다.png",
       "published_at": "2026-12-21 09:04:41",
       "logNo": "224524640605"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "삼백예순다섯 계단 밖의 다락",
+      "tags": [
+        "#판타지소설",
+        "#단편소설",
+        "#환상문학",
+        "#나선돌계단",
+        "#동지다락"
+      ],
+      "story_file": "generated/fantasy_scene/2026-12/22-삼백예순다섯 계단 밖의 다락.md",
+      "image_file": "generated/fantasy_scene/2026-12/22-삼백예순다섯 계단 밖의 다락.png",
+      "published_at": "2026-12-22 09:03:54",
+      "gdrive_url": "https://docs.google.com/document/d/1j8XzeELDr3TxuBpqq_kNMLzvNfOHl_yX4Dt7xGolh5c/edit?usp=drivesdk",
+      "logNo": "224526061916"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "눈 위에 떨어진 하늘의 축못",
+      "tags": [
+        "#판타지소설",
+        "#단편소설",
+        "#환상문학",
+        "#황동성좌반",
+        "#하늘의축못"
+      ],
+      "story_file": "generated/fantasy_scene/2026-12/23-눈 위에 떨어진 하늘의 축못.md",
+      "image_file": "generated/fantasy_scene/2026-12/23-눈 위에 떨어진 하늘의 축못.png",
+      "published_at": "2026-12-23 09:02:56",
+      "gdrive_url": "https://docs.google.com/document/d/1R1O-JzW-s4c_h5eAeIfIyFfF_UFPu7lkpsmVL0AxOIA/edit?usp=drivesdk",
+      "logNo": "224527487493"
     }
   ]
 }

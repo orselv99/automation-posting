@@ -445,6 +445,51 @@
       ],
       "published_at": "2026-12-21 09:08:03",
       "logNo": "224524645184"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "악령 쫓다 새알심 300알 빚은 엘프 퇴마사의 동지 팥죽",
+      "category": "Rezept",
+      "tags": [
+        "#판타지레시피",
+        "#판타지요리",
+        "#코미디판타지",
+        "#동지팥죽",
+        "#새알심",
+        "#겨울곡물요리"
+      ],
+      "recipe_file": "generated/fantasy_recipe/2026-12/22/22-악령 쫓다 새알심 300알 빚은 엘프 퇴마사의 동지 팥죽.md",
+      "image_files": [
+        "generated/fantasy_recipe/2026-12/22/22-악령 쫓다 새알심 300알 빚은 엘프 퇴마사의 동지 팥죽-1.png",
+        "generated/fantasy_recipe/2026-12/22/22-악령 쫓다 새알심 300알 빚은 엘프 퇴마사의 동지 팥죽-2.png",
+        "generated/fantasy_recipe/2026-12/22/22-악령 쫓다 새알심 300알 빚은 엘프 퇴마사의 동지 팥죽-3.png",
+        "generated/fantasy_recipe/2026-12/22/22-악령 쫓다 새알심 300알 빚은 엘프 퇴마사의 동지 팥죽-4.png"
+      ],
+      "published_at": "2026-12-22 09:08:14",
+      "gdrive_url": "https://docs.google.com/document/d/18ujAHludf9KMiucIw2Mpu46C0D2-wJtT5DOVVav1Q0M/edit?usp=drivesdk",
+      "logNo": "224526068039"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "도끼로 장작 패려다 통째로 퍼먹은 야만전사의 가나슈 부쉬 드 노엘",
+      "category": "Rezept",
+      "tags": [
+        "#판타지레시피",
+        "#판타지요리",
+        "#코미디판타지",
+        "#부쉬드노엘",
+        "#초콜릿롤케이크",
+        "#크리스마스디저트"
+      ],
+      "recipe_file": "generated/fantasy_recipe/2026-12/23/23-도끼로 장작 패려다 통째로 퍼먹은 야만전사의 가나슈 부쉬 드 노엘.md",
+      "image_files": [
+        "generated/fantasy_recipe/2026-12/23/23-도끼로 장작 패려다 통째로 퍼먹은 야만전사의 가나슈 부쉬 드 노엘-2.png",
+        "generated/fantasy_recipe/2026-12/23/23-도끼로 장작 패려다 통째로 퍼먹은 야만전사의 가나슈 부쉬 드 노엘-3.png",
+        "generated/fantasy_recipe/2026-12/23/23-도끼로 장작 패려다 통째로 퍼먹은 야만전사의 가나슈 부쉬 드 노엘-4.png"
+      ],
+      "published_at": "2026-12-23 09:36:06",
+      "gdrive_url": "https://docs.google.com/document/d/1Nfq8JjiAOkSyuEM6Jh3df0TXL3qDjYGvCaW_3uWk8ro/edit?usp=drivesdk",
+      "logNo": "224527529779"
     }
   ]
 }

@@ -43,9 +43,9 @@ AUTOMATIONS = [
     {
         "id": "daily-naver-blog-recipe",
         "display_name": "Daily Naver Blog Fantasy Recipe",
-        "cron": "CRON_TZ=Asia/Seoul 5 9 * * *",
+        "cron": "CRON_TZ=Asia/Seoul 15 9 * * *",
         "description": (
-            "Every day at 9:05 AM (Asia/Seoul), creates a comedic fantasy recipe with "
+            "Every day at 9:15 AM (Asia/Seoul), creates a comedic fantasy recipe with "
             "4 vintage watercolor-and-ink illustrations on #ece0c6 parchment and "
             "publishes it to the Naver Blog Rezept category with Google Drive archiving."
         ),
@@ -56,9 +56,9 @@ AUTOMATIONS = [
     {
         "id": "daily-naver-blog-ai-tech",
         "display_name": "Daily Naver Blog AI Tech",
-        "cron": "CRON_TZ=Asia/Seoul 10 9 * * *",
+        "cron": "CRON_TZ=Asia/Seoul 30 9 * * *",
         "description": (
-            "Every day at 9:10 AM (Asia/Seoul), finds a recent (within 3 months) "
+            "Every day at 9:30 AM (Asia/Seoul), finds a recent (within 3 months) "
             "article on everyday AI/tech, gaming/culture/hobbies (non-Korean), or "
             "social issues (Korean allowed), writes an easy Korean explanation with "
             "locally rendered Korean HTML/SVG charts when needed, and publishes it to "

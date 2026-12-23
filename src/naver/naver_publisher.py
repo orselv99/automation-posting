@@ -59,7 +59,7 @@ QUOTE_STYLE_MAP = {
     "프레임": "quotation_corner", "액자": "quotation_corner", "모서리": "quotation_corner", "quotation_corner": "quotation_corner", "corner": "quotation_corner"
 }
 
-def _type_text_block(page, text: str):
+def _type_text_block(page, text: str, editor_frame=None):
     """에디터에 텍스트 블록을 줄바꿈 단위로 키보드 입력합니다."""
     if not text:
         return
@@ -69,12 +69,30 @@ def _type_text_block(page, text: str):
             page.keyboard.press("Enter")
             page.wait_for_timeout(40)
             continue
+        has_url = "http://" in line or "https://" in line
+        og_before = 0
+        if has_url and editor_frame is not None:
+            try:
+                og_before = editor_frame.locator("div.se-component.se-oglink").count()
+            except Exception:
+                og_before = 0
         page.keyboard.insert_text(line)
         page.keyboard.press("Enter")
-        # URL 입력 후 Enter 시 스마트에디터가 비동기로 OG 링크 카드를 삽입하므로
-        # 이후 Control+A 선택과 충돌해 본문이 덮어씌워지지 않도록 완료까지 대기합니다.
-        if "http://" in line or "https://" in line:
-            page.wait_for_timeout(4500)
+        # URL 입력 후 Enter 시 스마트에디터가 비동기로 OG 링크 카드를 현재 커서 위치에 삽입하므로
+        # 서식 적용(상단 클릭)으로 커서가 이동하기 전에 실제 삽입 완료까지 대기합니다.
+        if has_url:
+            if editor_frame is not None:
+                deadline = time.monotonic() + 12.0
+                while time.monotonic() < deadline:
+                    page.wait_for_timeout(300)
+                    try:
+                        if editor_frame.locator("div.se-component.se-oglink").count() > og_before:
+                            page.wait_for_timeout(500)
+                            break
+                    except Exception:
+                        break
+            else:
+                page.wait_for_timeout(4500)
         else:
             page.wait_for_timeout(40)
 
@@ -378,7 +396,7 @@ def publish_to_naver_blog(
                 if seg_type == "text":
                     content = seg.get("content", "")
                     if content:
-                        _type_text_block(page, content)
+                        _type_text_block(page, content, editor_frame=editor_frame)
                         page.wait_for_timeout(400)
                 elif seg_type == "image":
                     img_idx += 1
@@ -388,7 +406,7 @@ def publish_to_naver_blog(
         else:
             # [단계 2: 본문 전반부 입력]
             print("[*] 소설 본문 전반부 입력 중...")
-            _type_text_block(page, body_part1)
+            _type_text_block(page, body_part1, editor_frame=editor_frame)
             page.wait_for_timeout(1000)
             print("[+] 소설 본문 전반부 입력 완료")
 
@@ -398,7 +416,7 @@ def publish_to_naver_blog(
 
             # [단계 4: 본문 후반부 입력]
             print("[*] 소설 본문 후반부 입력 중...")
-            _type_text_block(page, body_part2)
+            _type_text_block(page, body_part2, editor_frame=editor_frame)
             page.wait_for_timeout(1500)
             print("[+] 소설 본문 후반부 입력 완료")
 

@@ -7,8 +7,8 @@
 | 카테고리 | 주제 | 일일 스케줄 (KST) | 발행 스크립트 | Google Drive 아카이빙 경로 |
 |---|---|---|---|---|
 | `Quatsch` | 환상문학 단편 소설 + 펜화 삽화 1장 | 09:00 | `src/publishers/publish_scene.py` | `__generated__/gemini-hobby-fantasy-scene/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
-| `Rezept` | 판타지 코미디 레시피 + 수채화 삽화 4장 | 09:05 | `src/publishers/publish_recipe.py` | `__generated__/gemini-hobby-fantasy-recipe/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
-| `Klartext` | 최근 3개월 AI 연관 이슈·테크·게임/콘텐츠 쉬운 해설 + 원문 시각화 자료 한국어 재구성 · 개념 삽화 | 09:10 | `src/publishers/publish_ai_tech.py` | `__generated__/gemini-hobby-ai-tech/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
+| `Rezept` | 판타지 코미디 레시피 + 수채화 삽화 4장 | 09:15 | `src/publishers/publish_recipe.py` | `__generated__/gemini-hobby-fantasy-recipe/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
+| `Klartext` | 최근 3개월 AI 연관 이슈·테크·게임/콘텐츠 쉬운 해설 + 원문 시각화 자료 한국어 재구성 · 개념 삽화 | 09:30 | `src/publishers/publish_ai_tech.py` | `__generated__/gemini-hobby-ai-tech/{yyyy-mm}/{yyyy-mm-dd} - {title}/` |
 
 ## 디렉터리 구조
 
@@ -91,8 +91,8 @@ python src/tools/setup_automations.py
 
 - 설치되는 자동화 3종:
   - `Daily Naver Blog Fantasy Scene` (매일 09:00 KST)
-  - `Daily Naver Blog Fantasy Recipe` (매일 09:05 KST)
-  - `Daily Naver Blog AI Tech` (매일 09:10 KST)
+  - `Daily Naver Blog Fantasy Recipe` (매일 09:15 KST)
+  - `Daily Naver Blog AI Tech` (매일 09:30 KST)
 - **샌드박스 우회(`BypassSandbox: true`) 및 권한 설정**:
   - Windows 샌드박스에서는 Chrome(Playwright) 실행과 외부 네트워크 요청이 차단되므로, `setup_automations.py`가 아래 명령들에 대해 `command(...)`와 `unsandboxed(...)` 권한을 함께 등록하며 프롬프트에서도 `BypassSandbox: true` 실행을 명시합니다.
     - 공용: `publish_scene.py`, `publish_recipe.py`, `publish_ai_tech.py`, `Add-Type` (이미지 변환)
